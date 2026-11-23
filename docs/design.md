@@ -135,3 +135,30 @@ PVSnesLib 4.7.0, Mode 1, LoROM, 256 KB, 2 KB SRAM, no coprocessor. Same tile/OAM
 
 ## Music direction (Audrey, Nov 23 2026)
 Boss and big-moment themes should feel like E.S. Posthumus (epic cinematic: choir-like pads, big taiko-style drums, driving strings, a brooding build into a huge hit). Use that as a STYLE reference only: write original melodies, never copy or imitate a specific track. Good fits: the boss themes (Drill Foreman, VP Frostbyte, the Deep Hollow boss), the time-portal reveal, and the finale.
+
+## Music v2: cinematic (W3, Nov 23)
+- **What**: all 12 songs rebuilt in tools/music.py with new instruments from tools/instruments.py (synthesized, no recorded
+  samples). New themes: title "Waterys Rising" (D minor), battle "Clash on the Shore" (A minor), boss "Iron Choir"
+  (D minor; the Drill Foreman and the other bosses), "Q4 Projection" (C minor, VP Frostbyte, order TOWER_BOSS), "Eternal
+  Winter" (F# minor, Founder Frost, order HOLLOW_BOSS), the victory fanfare (D major), and a new module epic.it: "The Door
+  in Time" (the time-portal reveal: brooding build, a breath, a huge hit on D major, then a calm loop) and "To Be
+  Continued" (order EPIC_FINALE, the finale card). The places keep their melodies, re-orchestrated in the same style
+  (town warm, Present adventurous, Future cold/metal, Past ancient, dungeon tense).
+- **Instruments**: choir "aah"/"ooh" (3 voices a few cents apart), whole choir chords on one SNES voice (minor and major,
+  just intonation), strings and low strings with the sub octave built in (ostinato + bass on one voice), brass and brass
+  power chords, horn and flute with a slow vibrato, harp, celesta, a cold synth pad, taiko (8 kHz), hand drum,
+  orchestral snare, shaker, cymbal, anvil. Every looped sample holds whole cycles of every voice (seamless BRR loops).
+- **Voices**: music on channels 0-5 (lead, counter/brass, ostinato/bass, choir, low drums, high drums); 6-7 stay free for
+  sound effects. **Echo**: a snesmod [[SNESMOD]] song message (itlib Song.echo): EDL 4-5 (64-80 ms, 8-10 KB of sound RAM),
+  feedback 48-58, a low-pass FIR, on the lead, counter and choir (+ drums in the big halls). itlib also writes
+  volume-only events (Song.vol) for swells and fades.
+- **Limits**: every soundbank (effects module + song) fits its 32 KB ROM bank (largest: hollow 32,028 bytes) and leaves
+  at least 17 KB of sound RAM free with the echo buffer. Banks 9-19 as before; epic.it is in bank 24 (20-23 hold
+  tilesets/script).
+- **Game**: playSong(SONG_EPIC) when the portal opens (scene S_PORTAL_OPEN; the hub song follows on arrival), and
+  playSong(SONG_EPIC)+playOrder(EPIC_FINALE) on the "to be continued" card; leaving the card plays the area song again.
+- **Previews / tests**: tools/music_preview.py records every track from the real ROM (bsnes accuracy) into
+  shots/music/*.wav (not in git: ~95 MB). tests/music.py plays every song and jingle with sound effects on top, then
+  switches songs every 12 frames, on snes9x and bsnes. Both use a test-only RAM hook in src/main.c (jbSong, jbOrder,
+  jbSfx), which the game never sets.
+

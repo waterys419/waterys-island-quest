@@ -55,7 +55,7 @@ class Player:
     # ---------------- battles ----------------
     def fight(s,policy=None):
         """fight with the battle menus until the fight ends; returns 'win' / 'lose' / 'run'"""
-        s.fights+=1;n=0;s.step(30)   # the battle song loads inside the frame loop (~15 frames): let it settle
+        s.fights+=1;n=0;s.step(50)   # the battle song loads inside the frame loop (v7 music: ~31-39 frames): let it settle
         s.fightSongs=getattr(s,'fightSongs',[]);s.fightSongs.append((s.mapid(),s.r('song'),s.u8('eT',0)))
         s.lowest=999;s.warned=False;s.trace=[]
         s.hpLog=getattr(s,'hpLog',[])
@@ -127,7 +127,7 @@ class Player:
                 continue
             s.step(2)
         s.hpLog.append((s.u8('eT',0),s.lowest))
-        s.step(40)   # back to the field: the area song reloads, flags are set after it
+        s.step(55)   # back to the field: the area song reloads (up to ~39 frames), flags are set after it
         return 'win' if s.r('mode')==2 else ('lose' if s.r('mode')==7 else '?')
     def mhp(s,m):
         k=s.cls if m==0 else (4 if m==1 else 5);lv=s.u8('lv',m)
@@ -357,12 +357,16 @@ def present(cls,core):
     # back to town: Tuck, the portal
     P.go_map(MINE,(2,13));P.go_map(OW,(2,13));P.walk((24,31));P.go_map(HUB,(24,30))
     P.talk_to(20,11);log('Tuck: thanks')
-    P.walk((28,21));P.finish_text();
+    P.walk((28,21));seen={P.r('song')};P.finish_text();
     for _ in range(100):
+        seen.add(P.r('song'))
         if P.mapid()==PORTAL:break
         if P.r('dlg'):P.finish_text()
         P.step(2)
     assert P.mapid()==PORTAL and P.flag(F('PORTAL'));log('Town A: portal opened -> Time Portal Hub')
+    SONG_EPIC=int([l for l in (ROOT/'src/music/music.h').read_text().splitlines() if l.startswith('#define SONG_EPIC ')][0].split()[2])
+    assert SONG_EPIC in seen,('time-portal reveal theme',seen);P.step(30)
+    assert P.r('song')==arr('mapSong')[PORTAL],('portal hub song after the reveal',P.r('song'));log('portal reveal theme (song',SONG_EPIC,') then the hub song',P.r('song'))
     P.shot('play-portal.png')
     log('lowest party HP per fight (first foe type, HP):',P.hpLog)
     log('fights',P.fights,'max song load frames',P.maxload,'sfx played',P.r('sfxCount'),'gold',P.r('gold'),'frames',e.frame)

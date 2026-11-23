@@ -253,6 +253,18 @@ class Song:
     def ev(self, p, ch, row, note, vol, sname):
         self.patterns[p].append((ch, row, note, vol, self.smap[sname]))
 
+    def vol(self, p, ch, row, vol):
+        """volume column only (no new note): the playing note gets louder/softer (swells, fades)"""
+        self.patterns[p].append((ch, row, None, vol, 0))
+
+    def echo(self, edl=4, efb=64, evol=(40, -40), efir=(64, 32, 16, 8, 4, 2, 1, 0), eon=(0, 1, 2, 3)):
+        """snesmod echo, written as a [[SNESMOD]] song message (see pvsneslib_snesmod.txt). eon = 0-based channels.
+        Each edl step costs 2 KB of sound RAM."""
+        ev = evol if isinstance(evol, (tuple, list)) else (evol,)
+        self.message = ("[[SNESMOD]]\r" + f"edl {edl}\r" + f"efb {efb}\r" + "evol " + " ".join(map(str, ev)) + "\r"
+                        + "efir " + " ".join(map(str, efir)) + "\r" + "eon " + " ".join(str(c + 1) for c in eon) + "\r")
+        self.edl = edl
+
     def fx(self, p, row, cmd, param, ch=5):
         """effect column event (IT letters: B = jump to order, C = pattern break). One per row."""
         self.fxs = getattr(self, "fxs", {})
@@ -287,7 +299,13 @@ class Song:
                     fch = fxe[0]
                     if not any(e[0] == fch for e in byrow.get(row, [])):
                         data += bytes([0x80 | (fch + 1), 8, fxe[1], fxe[2]])
-                for ch, note, vol, sidx in sorted(byrow.get(row, [])):
+                for ch, note, vol, sidx in sorted(byrow.get(row, []), key=lambda e: e[0]):
+                    if note is None:     # volume column only
+                        if fxe and fxe[0] == ch:
+                            data += bytes([0x80 | (ch + 1), 12, vol, fxe[1], fxe[2]])
+                        else:
+                            data += bytes([0x80 | (ch + 1), 4, vol])
+                        continue
                     # snesmod/SPC limit: playback rate must stay under 128 kHz, else the SPC misbehaves.
                     # Fold too-high notes down an octave (keeps the tune, loses a little brilliance).
                     c5 = self.samples[sidx - 1][2]
@@ -314,7 +332,8 @@ class Song:
         u16(header, 40, 0x0214)
         u16(header, 42, 0x0214)
         u16(header, 44, 1 | 4 | 8)            # flags: stereo, instrument mode, linear slides
-        u16(header, 46, 0)                    # special
+        msg = getattr(self, "message", "").encode()
+        u16(header, 46, 1 if msg else 0)      # special: bit 0 = song message attached
         header[48:54] = bytes([128, 128, self.speed, self.tempo, 128, 0])  # GV, MV, speed, tempo, sep, PWD (canonical IT offsets)
         pan = bytearray(64)
         for i in range(64):
@@ -389,9 +408,13 @@ class Song:
             sheads.append(bytes(h))
             sdatas.append(data)
             pos += len(data)
+        if msg:
+            u16(header, 54, len(msg) + 1)
+            u32(header, 56, pos)
+            pos += len(msg) + 1
         return (header + orders
                 + b"".join(struct.pack("<I", o) for o in instrument_offsets + sample_offsets + pattern_offsets)
-                + b"".join(iheads) + b"".join(sheads) + b"".join(pats) + b"".join(sdatas))
+                + b"".join(iheads) + b"".join(sheads) + b"".join(pats) + b"".join(sdatas) + (msg + b"\0" if msg else b""))
 
     def brr_estimate(self):
         return sum((len(d) + 15) // 16 * 9 for (_, d, _, _, _) in self.samples)
@@ -410,7 +433,7 @@ class Song:
         for oi, pidx in enumerate(self.orders):
             base = order_start[oi]
             for ch, row, note, vol, sidx in self.patterns[pidx]:
-                if note >= 254:
+                if note is None or note >= 254:
                     continue
                 nm = [k for k, v in self.smap.items() if v == sidx][0]
                 f0 = int(round((base + row) * row_sec * SR))

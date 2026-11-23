@@ -1,6 +1,7 @@
 WATERYS ISLAND QUEST - SNES demo (work in progress, phase 7 "the Past")
 File: waterys-quest.sfc  (NTSC LoROM SlowROM, 1 MB, 2 KB battery save, no special chips).
-Open in Snes9x, bsnes or Mesen. Previous builds: waterys-quest-v6.sfc (phase 6, the Future, before the Past),
+Open in Snes9x, bsnes or Mesen. Previous builds: waterys-quest-v7-pre-music.sfc (the Past, with the old music),
+waterys-quest-v6.sfc (phase 6, the Future, before the Past),
 waterys-quest-v6-pre.sfc (phase 5 + spelling fix, before the Future), waterys-quest-v5.sfc (phase 5, old spelling),
 waterys-quest-v4.sfc (phase 4). Your save (waterys-quest.srm) keeps working: rename or copy it next to the ROM you play.
 All art, music, sound and text are original (Picky wrote the Akhir, Deified, Meril, companion and sign lines).
@@ -95,11 +96,14 @@ SAVING
   (v7 uses 128 of the 2 KB: the new part holds the Past's progress. Older builds just ignore it.)
 
 SOUND
-  11 original tunes (title, town, overworld, forest/coast, dungeon, battle with victory fanfare and game over,
-  boss, "Frozen Future" for the Future town and overworld, "Corporate Ladder" for Snowstorm Tower with a faster
-  boss part for VP Frostbyte, NEW: "Old Island" for the Past overworld and Village A, "Roots of Winter" for Deep
-  Hollow E and below, with a faster boss part for Founder Frost) and sound effects (menu, confirm, hit, heal, door,
-  chest, level up).
+  12 original songs in an epic film-score style: choir, big taiko drums, driving strings, brass, echo.
+  New themes: "Waterys Rising" (title), "Clash on the Shore" (battles), "Iron Choir" (the Drill Foreman and other
+  bosses), "Q4 Projection" (VP Frostbyte), "Eternal Winter" (Founder Frost), "The Door in Time" (when the time
+  portal opens), "To Be Continued" (the finale card) and a new victory fanfare.
+  The places keep their tunes with the new instruments: town, the Present overworld, forest/coast, dungeon,
+  "Frozen Future", "Corporate Ladder" (Snowstorm Tower), "Old Island" (the Past) and "Roots of Winter" (Deep Hollow).
+  Sound effects: menu, confirm, hit, heal, door, chest, level up.
+  To hear every song without playing: music-preview/ (WAV files).
 
 NOT DONE YET / PLACEHOLDERS [AUDREY DECIDES]
   Place names (Town A, Forest B...), final character looks (incl. Akhir, Deified, Meril), enemy names and
@@ -113,6 +117,10 @@ NOT DONE YET / PLACEHOLDERS [AUDREY DECIDES]
   Tuck, Mabel, Brindle, Pip and the Drill Foreman are placeholder townsfolk written for this build.
   Akhir's wisdom quotes: sources in docs/text/sources.txt (Dhammapada 204 translated from the Pali by
   Acharya Buddharakkhita, (c) 1985 Buddhist Publication Society).
+NEW (Nov 23): THE MUSIC
+  - All the music is new or re-orchestrated (see SOUND). Every melody is original; the epic style is a reference only.
+  - The time-portal reveal and the "to be continued" card now have their own music.
+  - Same game and same save as v7: your waterys-quest.srm keeps working.
 NEW IN v7 (Nov 20): THE PAST
   - A whole Past story: Village A with Elder Rowan (who signed "the first deal"), a shop, a rest fire, 3 villagers;
     3 quests for the Pact Shards with mini-bosses that warn before their big move (Guard!); Deep Hollow E with

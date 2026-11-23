@@ -21,7 +21,7 @@
 extern char bg_tiles,bg_tiles_end,bg_palette,bg_palette_end,obj_tiles,obj_tiles_end,obj_palette,obj_palette_end;
 extern char bg3_tiles,bg3_tiles_end,bg3_map,bg3_map_end;
 extern char ow_maps,loc_maps,ow_tiles,loc_tiles0,loc_tiles1,loc_tiles2,sprsets0,sprsets1,sprsets2,sprsets3,sprpals;
-extern char SB_TITLE__,SB_TOWN__,SB_WORLD__,SB_FIELD__,SB_DUNGEON__,SB_BATTLE__,SB_BOSS__,SB_FUTURE__,SB_TOWER__,SB_PAST__,SB_HOLLOW__;
+extern char SB_TITLE__,SB_TOWN__,SB_WORLD__,SB_FIELD__,SB_DUNGEON__,SB_BATTLE__,SB_BOSS__,SB_FUTURE__,SB_TOWER__,SB_PAST__,SB_HOLLOW__,SB_EPIC__;
 u16 screen[1024];
 volatile u8 ready,palBusy;   /* palBusy: a CGRAM DMA is running in the main loop; the NMI must not touch CGADD */
 u16 tick,keys,pressed,previous,mode,cls,qstate,mapId,px,py,face,moving,coat,gateOpen,foeDown,hasSave;
@@ -48,6 +48,7 @@ u8 freePal[3];
 /* ---- sound ---- */
 u8 *songBank[NSONGS];
 u16 song=0xffff,songLoads,songLoadFrames,sfxCount,lastSfx,doorPending;
+u16 jbSong=0xffff,jbOrder,jbSfx;   /* preview/test hook: tools/music_preview.py and tests/music.py write these in the emulator to play any song/order/effect (the game never sets them) */
 /* ---- ui ---- */
 u16 ui,choiceId,choiceSel,choiceAct,menuSel,menuSub,shopType,shopN,shopSel,itemSel,itemN,tgtSel,useItem;
 u8 shopIds[8],itemIds[NITEM];
@@ -107,7 +108,7 @@ void playSong(u16 s){
 void soundInit(void){
     songBank[0]=(u8*)&SB_TITLE__;songBank[1]=(u8*)&SB_TOWN__;songBank[2]=(u8*)&SB_WORLD__;songBank[3]=(u8*)&SB_FIELD__;
     songBank[4]=(u8*)&SB_DUNGEON__;songBank[5]=(u8*)&SB_BATTLE__;songBank[6]=(u8*)&SB_BOSS__;
-    songBank[7]=(u8*)&SB_FUTURE__;songBank[8]=(u8*)&SB_TOWER__;songBank[9]=(u8*)&SB_PAST__;songBank[10]=(u8*)&SB_HOLLOW__;
+    songBank[7]=(u8*)&SB_FUTURE__;songBank[8]=(u8*)&SB_TOWER__;songBank[9]=(u8*)&SB_PAST__;songBank[10]=(u8*)&SB_HOLLOW__;songBank[11]=(u8*)&SB_EPIC__;
     spcBoot();
     playSong(SONG_TITLE);
     spcSetModuleVolume(200);
@@ -1402,7 +1403,7 @@ void sceneDone(void){
     case 92:if(!hasW)SC(PAST_LEARN_LATER,115);else shardMsg();break;              /* Frost Wraith: shard, Sanctuary */
     case 93:SC(FOUNDER_AFTER2,94);break;
     case 94:doorPending=1;gotoFeet(VILLAGE_ID,16,16);SC(ROWAN_END,95);break;     /* the sun rises over Village A */
-    case 95:setFlag(F_PAST_END);saveGame();mode=8;sfx(SFX_LEVELUP);break;      /* the "to be continued" card */
+    case 95:setFlag(F_PAST_END);saveGame();mode=8;playSong(SONG_EPIC);playOrder(EPIC_FINALE);break;   /* v7: the finale theme */      /* the "to be continued" card */
     case 100:setFlag(F_PAST_ARRIVED);saveGame();break;
     case 101:SC(ROWAN_INTRO2,102);break;
     case 102:setFlag(F_ROWAN_MET);saveGame();break;
@@ -1436,7 +1437,7 @@ void onTrigger(u16 c){
     }
     if(c=='Q'){
         if(!flag(F_FOREMAN)){startScene(S_PORTAL_CLOSED,N_PORTAL_CLOSED,0);return;}
-        if(!flag(F_PORTAL)){startScene(S_PORTAL_OPEN,N_PORTAL_OPEN,49);return;}
+        if(!flag(F_PORTAL)){playSong(SONG_EPIC);startScene(S_PORTAL_OPEN,N_PORTAL_OPEN,49);return;}   /* v7: the portal reveal theme */
         doorPending=1;gotoFeet(PORTAL_ID,mapSpawnX[PORTAL_ID],mapSpawnY[PORTAL_ID]);return;
     }
     if(c=='Z'||c=='z'){   /* ladders and stairs (tools/world.py STAIRS): arrive on the other end, latched */
@@ -1763,7 +1764,7 @@ int main(void){
         }
         else if(mode==8){   /* phase 7: to be continued */
             layer2(0);clouds(0);
-            if(pressed&(KEY_START|KEY_A)){sfx(SFX_CONFIRM);mode=2;layer2(1);ovlKey=0xffff;}
+            if(pressed&(KEY_START|KEY_A)){sfx(SFX_CONFIRM);mode=2;layer2(1);ovlKey=0xffff;playSong(fieldSong());}
             if(mode==8)drawCard();
         }
         else if(mode==7){   /* game over: retry from the last save */
@@ -1775,6 +1776,8 @@ int main(void){
             if(mode==7)drawOver();
         }
         spcProcess();
+        if(jbSong!=0xffff){u16 s=jbSong;jbSong=0xffff;song=0xffff;playSong(s);if(jbOrder)playOrder(jbOrder);}
+        if(jbSfx){sfx(jbSfx-1);jbSfx=0;}
         ready=1;
     }
     return 0;

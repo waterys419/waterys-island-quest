@@ -2,3 +2,6 @@ toolchain/
 build/
 *.srm
 __pycache__/
+
+# music previews (tools/music_preview.py): ~95 MB of WAV, regenerated from the ROM, not kept in git
+shots/music/*.wav

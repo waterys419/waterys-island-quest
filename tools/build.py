@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build waterys-quest.sfc with the pinned PVSnesLib toolchain (shared with ../snes-game).
-Phase 5: 1 MB LoROM (32 banks; per-map tilesets). Banks 9..15 hold one snesmod soundbank each (a module cannot cross a bank)."""
+Phase 5: 1 MB LoROM (32 banks; per-map tilesets). Banks 9..19 and 24 hold one snesmod soundbank each (a module cannot cross a bank)."""
 from pathlib import Path
 import subprocess,os,sys,struct
 ROOT=Path(__file__).resolve().parents[1];os.chdir(ROOT)
@@ -9,12 +9,13 @@ def run(args,**k):subprocess.run(list(map(str,args)),check=True,**k)
 (ROOT/'build').mkdir(exist_ok=True)
 run([sys.executable,'tools/world.py']);run([sys.executable,'tools/mkscript.py'])   # world.py also makes all graphics (tools/gfx.py)
 run([sys.executable,'tools/music.py'])                                              # original songs (.it) + sound effects (.wav)
-SONGS=['title','town','world','field','dungeon','battle','boss','future','tower','past','hollow']   # snesmod order = SONG_* in src/music/music.h
+SONGS=['title','town','world','field','dungeon','battle','boss','future','tower','past','hollow','epic']   # snesmod order = SONG_* in src/music/music.h
 FIRST_SONG_BANK=9
+def song_bank(i):return FIRST_SONG_BANK+i if i<11 else 24+(i-11)   # banks 20-23 hold tilesets/script: v7 'epic' goes to bank 24
 sb=[]
 for i,name in enumerate(SONGS):
     # module 0 = the sound effects (spcLoadEffect), module 1 = the song
-    run([TOOLS/'smconv','-s','-o',f'build/sb_{name}','-b',FIRST_SONG_BANK+i,'-f','src/music/sfx.it',f'src/music/{name}.it'],stdout=subprocess.DEVNULL)
+    run([TOOLS/'smconv','-s','-o',f'build/sb_{name}','-b',song_bank(i),'-f','src/music/sfx.it',f'src/music/{name}.it'],stdout=subprocess.DEVNULL)
     assert (ROOT/f'build/sb_{name}.bnk').stat().st_size<=32768,name+' must fit one 32 KB bank'
     up=name.upper();a=(ROOT/f'build/sb_{name}.asm').read_text().replace('SOUNDBANK__:',f'SB_{up}__:').replace('.SECTION "SOUNDBANK"',f'.SECTION "SB_{up}"')
     (ROOT/f'build/sb_{name}.asm').write_text(a);sb.append(f'build/sb_{name}.asm')
