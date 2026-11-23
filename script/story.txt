@@ -1,0 +1,6 @@
+# Waterys Island Quest - phase 3 story scenes (party joins). Same format as coldmountain.txt.
+# Rules: no invented facts about real friends; Gamersnacks' real lines are Audrey's ([AUDREY WRITES]).
+
+@scene gamer_hello
+Gamersnacks | [AUDREY WRITES THIS / LINE]
+

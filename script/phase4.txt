@@ -1,0 +1,161 @@
+# Waterys Island Quest - phase 4 lines (W3). ORIGINAL townsfolk + system text only.
+# Rule: no new lines for real friends (Waterys's friends, Akhir, Deified, Meril, Gamersnacks, Coldmountain, Drazkul).
+# They only speak docs/text (Picky) / Audrey. Tuck, Mabel, Brindle, Pip and the Drill Foreman are original placeholders.
+# Format as coldmountain.txt: SPEAKER | row / row / row (max 28 chars, 3 rows, 6 boxes).
+
+@scene tuck_intro
+Tuck | I'm Tuck, foreman of / Mine E. Last night the / whole mine froze over.
+Tuck | Something is drilling / down there. Not my crew. / We all ran for it.
+Tuck | It's pitch dark in there. / I dropped my lantern in / Cave D. The bats took it.
+Tuck | And ice that thick needs / real fire. Shrine F keeps / the Warm Ember.
+System | New goal: the lantern / (Cave D) and the Warm / Ember (Shrine F).
+
+@scene tuck_wait
+Tuck | Lantern: Cave D, up north- / west. Ember: Shrine F, up / north. Mine E: north-east.
+
+@scene tuck_ready
+Tuck | Lantern AND Ember! Mine E / is north-east. Follow the / drilling noise.
+
+@scene tuck_done
+Tuck | The drilling stopped! / You saved the mine. I owe / you one. Maybe several.
+
+@scene pip_hello
+Pip | Psst! I know everything / that happens in town. / Want a hint? Here:
+
+@scene mabel_hello
+Mabel | Welcome to the Tea House! / Rest is free. Tea leaves / are not.
+
+@scene mabel_rest
+System | The party rests. HP and / EN are full. / Game saved.
+
+@scene mabel_bye
+Mabel | Come back soon, dear.
+
+@scene smith_hello
+Brindle | Brindle's Smithy. Sharp / things, sturdy things. / Have a look.
+
+@scene smith_bye
+Brindle | Come back when your gear / gets bored.
+
+@scene shop_poor
+System | Not enough gold.
+
+@scene shop_have
+System | You already have that.
+
+@scene shop_full
+System | Your bag can't hold more / of that (9 max).
+
+@scene shop_done
+System | Bought it!
+
+@scene crystal_saved
+System | A warm glow. / Game saved.
+
+@scene door_smithy
+Sign | Brindle's Smithy. / The door is stuck. / Brindle is out front.
+
+@scene mine_dark
+System | It is pitch dark in here. / You can't see a thing. / (You need a lantern.)
+
+@scene mine_lit
+System | Tuck's lantern lights the / way. The air is freezing.
+
+@scene look_icewall
+System | A wall of thick ice. / Something froze it from / below. It needs real fire.
+
+@scene icewall_melt
+System | You hold up the Warm / Ember. The ice wall melts / away with a hiss!
+
+@scene altar_ember
+System | The Warm Ember glows on / the altar. You take it. / It is very toasty.
+
+@scene gulls_intro
+System | A flock of Sky Gulls dives / at the picnic! Their / captain wants the chips.
+
+@scene kingbat_intro
+System | A huge bat hangs over / the passage, hugging a / lantern. It won't share.
+
+@scene kingbat_after
+System | The King Bat flaps away. / Tuck's lantern lies in / the chest up north.
+
+@scene warden_intro
+System | The candles go out. / A Shade Warden rises / in front of the altar!
+
+@scene warden_after
+System | The candles light up / again. The altar glows / warm.
+
+@scene foreman_intro
+System | A huge machine drills / into a glowing crystal. / It turns toward you.
+Drill Foreman | INTRUDERS DETECTED. / YOU ARE NOT ON THE / ACQUISITION PLAN.
+
+@scene foreman_after
+System | The Drill Foreman sputters / and tips over. A memo / flutters out of it.
+Memo | SNOWSTORM ENTERTAINMENT / Acquisitions Dept. / Target: this island.
+Memo | Step 1: drain the time / crystal. Step 2: freeze / everything. Step 3: profit.
+System | The crystal hums with / time. Far away, a door / in Town A starts to glow.
+System | Got the Time Crystal! / The portal door in / Town A is open.
+
+@scene portal_closed
+System | The door hums, but it is / shut tight. Something / drains its power.
+
+@scene portal_open
+System | The Time Crystal glows. / The door swings open / onto swirling light!
+System | The Present is safe for / now. The Past and the / Future wait inside.
+
+@scene game_saved
+System | Game saved.
+
+@scene look_water
+System | The water is cool and / clear. A fish judges you.
+
+@scene look_tree
+System | A sturdy tree. It has / seen a lot of heroes.
+
+@scene look_pine
+System | A tall pine. Sticky sap / everywhere. Nope.
+
+@scene look_frost
+System | The tree is frozen solid. / It looks annoyed.
+
+@scene look_mountain
+System | Too steep to climb. / The view is free, though.
+
+@scene look_house
+System | A cozy little house.
+
+@scene look_door
+System | Locked. A note says: / "Gone fishing."
+
+@scene look_door_past
+System | Nobody home. / It smells like soup.
+
+@scene look_door_future
+System | LOCKED BY SNOWSTORM / ENTERTAINMENT. Please / enjoy the door.
+
+@scene look_stone
+System | Old, cold stone.
+
+@scene look_metal
+System | A Snowstorm fence. / It hums. Do not lick it.
+
+@scene look_pillar
+System | An old pillar. Still / holding things up.
+
+@scene look_fence
+System | A wooden fence.
+
+@scene look_counter
+System | A clean wooden counter.
+
+@scene look_ice
+System | Solid ice. Very slippery. / Very cold.
+
+@scene look_altar
+System | A stone altar. It feels / peaceful here.
+
+@scene grove_gate_open
+System | The vines are open now.
+
+@scene nothing
+System | Nothing to talk about / right now.

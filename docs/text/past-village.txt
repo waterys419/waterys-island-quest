@@ -1,0 +1,124 @@
+# PAST ERA TEXT: arriving in the Past, and Village A (Elder Rowan, Fenna, Moss, Bram, Wren, Tamsin, the stone dog).
+# A FIRST DRAFT for Audrey to rewrite. Same format as docs/text/future-*.txt:
+#   @scene name            (the game code uses the name: keep it)
+#   Speaker | row / row / row      (one line = one text box; at most 3 rows of 28 characters; at most 6 boxes a scene)
+#   @choice name | prompt | A / B / C     (a menu)
+#   # where: ...           (a note for the index: when it shows up)
+# Real friends (Waterys, Gamersnacks, Coldmountain, Akhir, Deified, Meril) get NO lines here: only "System" talks
+# about them. Rowan, Fenna, Moss, Bram, Wren, Tamsin, Ysolde, Grudge and Founder Frost are ORIGINAL placeholder
+# characters [AUDREY DECIDES names, looks and words]. Snowstorm Entertainment is a parody stand-in.
+
+# ---------------- arriving
+# where: the first steps on the Past overworld (once)
+@scene past_arrive
+System | Warm wind. Birdsong. Tall / pines everywhere. No roads, / no fences, no snow at all.
+System | This is the island long, / long ago: the Past. / Somewhere here, a seed...
+System | ...the seed Snowstorm / "planted" for its Future. / Village A is north-west.
+
+# ---------------- Elder Rowan (the main quest)
+# where: Elder Rowan, before you have seen the SITE 0 carving (the Future must be finished first)
+@scene rowan_early
+Elder Rowan | Welcome to Village A, / travelers. You look like / you came a long way.
+Elder Rowan | A stranger came from the / sea last month. He talks / about a place: "SITE 0".
+Elder Rowan | I don't know what it means. / If you ever find out, / please come and tell me.
+# where: Elder Rowan, after you saw the SITE 0 carving in Deep Hollow E (the quest starts)
+@scene rowan_intro
+Elder Rowan | You saw the carving under / the hill? "SITE 0. ACQUIRE / IN 1000 YEARS."
+Elder Rowan | Then it's true. Oh dear. / I must tell you something. / Please, sit with me.
+Elder Rowan | Last month a man came on a / big white ship. A fine fur / coat. A golden pen.
+Elder Rowan | He called himself Mister / Frost. He had a DEAL: "Sign / and never be cold again."
+Elder Rowan | Our winters are so hard. / So I... I signed it. For / the whole village.
+@scene rowan_intro2
+Elder Rowan | I gave him the land under / the hill, Deep Hollow, for / a thousand years.
+Elder Rowan | Since then: ice thorns in / the old forest, his crew at / the cove, and the temple...
+Elder Rowan | ...its sun flame is going / out. The deal is hurting / everything it touches.
+Elder Rowan | He split the contract into / three Pact Shards and gave / them to his three guards.
+Elder Rowan | Bring me all three. With the / whole contract, we can open / his door under the hill.
+System | Find the 3 Pact Shards: / Old Forest B, Cove G and / Temple C. Any order.
+# where: Elder Rowan while you still look for shards (then a box shows how many you have)
+@scene rowan_wait
+Elder Rowan | The shards: Old Forest B, / Cove G, and Temple C. / Please be careful.
+# where: Elder Rowan when you bring all three shards (you get the First Contract)
+@scene rowan_contract
+Elder Rowan | All three shards! Let me / put them together...
+System | The shards click into one / icy sheet: THE FIRST / CONTRACT. Signed: Rowan.
+Elder Rowan | My own name. It's frozen / too hard to tear. But it / will open his door.
+Elder Rowan | Past the carving under the / hill there is a door of ice. / Show it the contract.
+Elder Rowan | Then... stop him. Please.
+System | Got the First Contract! / (The key to the door in / Deep Hollow E.)
+# where: Elder Rowan after you have the First Contract
+@scene rowan_go
+Elder Rowan | Deep Hollow E: go past the / carving and show the ice / door the contract.
+# where: back in Village A after Founder Frost (part of the ending)
+@scene rowan_end
+System | Back in Village A, the sun / is coming up. The pines / sway. Wren is laughing.
+Elder Rowan | The contract melted in my / hands, all at once. The deal / is broken!
+Elder Rowan | But he said "the Present"? / That's your own time, isn't / it? He went there first.
+Elder Rowan | Then go. All three times / need you now: the Past, the / Future... and the Present.
+System | Far away, in the Present, / the portal door of Town A / hums. Loud. And cold.
+# where: Elder Rowan after the ending
+@scene rowan_after
+Elder Rowan | The pines whisper again. / Thank you. Go home, and be / careful: he is there.
+
+# ---------------- Fenna's stall (shop)
+# where: Fenna the first time (then her menu)
+@scene fenna_hello
+Fenna | Fenna's Stall! Blades from / the smith up the hill and / snacks from my own oven.
+Fenna | That stranger wanted to buy / my whole stall. For a / "loyalty program". Ha! No.
+@choice fenna_main | What do you need? | Gear / Supplies / Leave
+@scene fenna_bye
+Fenna | Come back soon! Bring your / appetite.
+
+# ---------------- Moss and her fire (rest spot)
+# where: Moss the first time (then her menu: rest by the fire = heal + save)
+@scene moss_hello
+Moss | Sit by my fire, little ones. / It has burned here longer / than I have lived.
+@choice moss_main | Rest by the fire? | Rest / Leave
+@scene moss_rest
+Moss | There. Warm hands, warm / heart. (Everyone is healed. / Your journey is saved.)
+@scene moss_bye
+Moss | The fire will wait for you.
+# where: A on the fire pit
+@scene firepit
+System | Moss's fire. It crackles / and pops. Your hands get / nice and warm.
+
+# ---------------- Bram the cook (teaches Gamersnacks Picnic Feast after the forest is calm)
+# where: Bram before the forest is calm
+@scene bram_0
+Bram | I'm Bram, the cook. Can't / cook a thing lately. The / forest is full of thorns!
+Bram | No berries, no honey. And / the big boar in there went / wild. Ice on its back!
+# where: Bram after Thornhorn (once)
+@scene bram_teach
+Bram | You calmed the forest! The / berries are back. Let me / cook for your big friend.
+Bram | My best trick: a feast for / the whole party. Watch / closely now...
+# where: Bram after that
+@scene bram_after
+Bram | Eat well, fight well. That's / the whole secret.
+
+# ---------------- Wren and Tamsin
+# where: Wren (a kid): before any shard / with a shard / after the ending
+@scene wren_0
+Wren | The stranger gave me a shiny / coin. It's cold. Like, ICE / cold. Weird, right?
+@scene wren_1
+Wren | Grandpa Rowan says you're / helping us. Are you heroes? / Real ones?
+@scene wren_2
+Wren | The cold coin melted! Now / it's just a puddle. Best / day ever.
+# where: Tamsin the boat builder: before / after First Mate Grudge
+@scene tamsin_0
+Tamsin | That white ship at Cove G / is no fishing boat. Its crew / counts EVERYTHING.
+Tamsin | Their boss is a walrus they / call First Mate Grudge. / Watch out for his anchor.
+@scene tamsin_1
+Tamsin | The white ship is still / there, but nobody's counting / anymore. Nice and quiet.
+
+# ---------------- the stone dog, the doors
+# where: A on the stone dog statue by the east path
+@scene statue
+System | A stone dog with a happy / face. The plaque says: / THE WANDERER.
+System | ALWAYS LEAVES. ALWAYS COMES / BACK. (It looks a lot like / Coldmountain...)
+# where: A on the house doors in Village A
+@scene door_rowan
+System | Elder Rowan's house. It / smells of pine smoke.
+@scene door_bram
+System | Bram's kitchen. Empty pots. / Somebody is hungry.
+@scene door_cottage
+System | A cozy cottage. Someone is / snoring inside.

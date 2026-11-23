@@ -1,0 +1,54 @@
+# PAST ERA TEXT: Deep Hollow E and below (the Contract Door, the Root Halls B2, the Seed Chamber B3), Founder Frost
+# and the ending. Same format as docs/text/past-village.txt. A FIRST DRAFT [AUDREY DECIDES].
+# The battle lines of Founder Frost and the Winter Root ("You can't cancel a CONTRACT!", "ETERNAL WINTER!") are short
+# messages in src/main.c (enemyAct / battleMsgDone).
+
+# ---------------- Deep Hollow E: the Contract Door
+# where: A on the ice door in the SITE 0 room: without / with the First Contract
+@scene cdoor_locked
+System | A door of solid ice. Its / keyhole is shaped like a / sheet of paper.
+@scene cdoor_open
+System | You hold up the First / Contract. The keyhole glows. / CLICK!
+System | The ice door slides away. / Stairs lead down, into the / cold dark.
+
+# ---------------- Hollow B2: the Root Halls
+# where: A on frozen roots (east, before the riddle)
+@scene look_roots
+System | Frozen roots, thick as arms, / block the way. Somebody / must ask them nicely.
+# where: A on the Riddle Stone in the west room
+@scene riddle_hello
+Riddle Stone | WHO WALKS HERE? ANSWER ME / AND THE ROOTS WILL PART.
+Riddle Stone | I WAS PLANTED FOR PROFIT. / I GROW IN THE DARK. IN 1000 / YEARS I FREEZE THE SEA.
+@choice riddle | WHAT AM I? | A pine cone / A Frost Seed / A Loot Box / Cancel
+@scene riddle_ok
+Riddle Stone | CORRECT. THE ROOTS REMEMBER / THE SEED. THEY WILL LET / YOU PASS.
+System | The frozen roots to the / east pull back.
+@scene riddle_wrong
+Riddle Stone | WRONG. THE ROOTS DO NOT / LAUGH. TRY AGAIN.
+@scene riddle_done
+Riddle Stone | GO. THE SEED IS BELOW. WE / ARE ITS ROOTS, AND WE ARE / TIRED OF BEING COLD.
+# where: A on the north roots (before the stairs): without / with the Old Root Key (east room chest)
+@scene rootgate_locked
+System | A wall of frozen roots. In / the middle: an old keyhole / made of bark.
+@scene rootgate_open
+System | The Old Root Key fits! The / roots creak and curl away. / Stairs lead down.
+
+# ---------------- Hollow B3: the Seed Chamber, Founder Frost
+# where: walking up to Founder Frost (then the fight: Founder Frost, then the Winter Root)
+@scene founder_intro
+System | A great cave. In the middle, / a huge icy root beats like / a heart. Blue light.
+System | In front of it stands a man / in a white fur coat, writing / with a golden pen.
+Founder Frost | Visitors! Do you have an / appointment? No? Nobody / ever does.
+Founder Frost | I am the Founder of / Snowstorm Entertainment. / And this is our first asset.
+Founder Frost | Plant one seed today, own / the whole island tomorrow. / Now, about your exit...
+# where: after the fight (the ending: then you are back in Village A)
+@scene founder_after
+System | The Winter Root cracks. Blue / light pours out... and / fades. It's just old wood.
+Founder Frost | My seed! My first asset! Do / you know what that cost? A / thousand years!
+Founder Frost | Yes, I'm from the FUTURE. I / founded Snowstorm there. / Then I came back here...
+Founder Frost | ...to plant that seed. In / 1000 years it would freeze / the island. All ours.
+@scene founder_after2
+Founder Frost | But you can't stop a / company. We're in every / era. The Past, the Future...
+Founder Frost | ...and the PRESENT. That's / where we close the deal. / See you there, "heroes".
+System | He opens a door of cold / light in the air, steps / through, and is gone.
+System | The cave shakes. The roots / crack. Time to go!

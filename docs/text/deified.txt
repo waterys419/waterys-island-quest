@@ -1,0 +1,8 @@
+Deified. Master warrior.|Relax. The scowl is|optional.
+A strong arm is useful.|Knowing when to use it is|better.
+I can teach you Sunder.|Plant your feet. Mean it.
+Sunder makes one enemy|attack its user for 6 turns.
+Each enemy turn counts down.|Keep the user standing.
+Learn Sunder?|Yes / Not yet
+You have learned Sunder. Now|learn when to ask for help.
+Good. You came back alive.|That is the lesson I like|best.

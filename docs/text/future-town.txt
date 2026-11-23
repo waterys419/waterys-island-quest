@@ -1,0 +1,150 @@
+# FUTURE ERA TEXT: Frozen Town A, the Warming Hut and the townsfolk (phase 6, W3, Nov 20).
+# EDIT FREELY. Format (same as script/*.txt):
+#   @scene name                    starts a scene (the name is used by the game code; do not rename it)
+#   Speaker | row / row / row      one text box: up to 3 rows, each row at most 28 characters
+#   @choice name | prompt | A / B / C    a menu (up to 4 options; keep the option count and order)
+# A scene has at most 6 boxes. Lines starting with # are notes, not shown in the game.
+# "# where:" notes say when a scene shows up. Rebuild with: python3 tools/build.py (it checks the lengths).
+# Pip, Nell, Brindle, Dot, Gus, Tilly and Wade are ORIGINAL placeholder townsfolk (not real people).
+# Waterys and Gamersnacks get NO new spoken lines here (only System narration), as in the Present.
+
+# where: the first time you step onto the Future overworld (from the Time Gate)
+@scene fut_arrive
+System | Cold wind. Snow as far as / you can see. The sea is / frozen solid.
+System | Far to the north-east, a / tall tower glows blue.
+System | Smoke rises from a town / to the north-west. Someone / still lives here!
+
+# where: Pip, the first time (Frozen Town A, by the left house)
+@scene pip_intro
+Pip | Heroes?! Wait... I know / that dog. And that face. / It's really you!
+You | Who are you?
+Pip | It's me, Pip! The kid from / Town A. I grew up. Then I / grew old. You were late.
+You | Pip?! What happened / to the island?
+Pip | Snowstorm Entertainment / bought it. Then they froze / it. Every last bit.
+Pip | They call it "live / service". We live. They / service. Mostly the bills.
+@scene pip_intro2
+Pip | I lead the resistance: / me, Nell, Brindle, Dot, / Gus and Tilly. That's all.
+Pip | Their tower only opens / for bosses. It needs an / Executive Keycard.
+Pip | But first, heat. Our big / furnace, the Hearth, lost / its Heat Coil.
+Pip | A drone boss took it to / Frozen Forest B, north- / east of town.
+System | New goal: get the Heat / Coil back from Frozen / Forest B (north-east).
+
+# where: Pip, before you have the Heat Coil
+@scene pip_wait1
+Pip | The Heat Coil is in Frozen / Forest B, north-east. A / big drone guards it.
+Pip | Gus used to work for them. / Ask him about the drones.
+
+# where: Pip, once you have the Heat Coil (it is not in the Hearth yet)
+@scene pip_coil
+Pip | You got the Heat Coil! / Put it in the Hearth, / the furnace by the road.
+
+# where: Pip, after the Hearth is lit (quest 2: the records)
+@scene pip_q2
+Pip | Warm air! I almost forgot / what that feels like.
+Pip | Now the keycard. Who has / it? Our old records would / know. Snowstorm hid them.
+Pip | The records are in Buried / Ruins C, south-east. They / put a paywall on history.
+System | New goal: search the / records in Buried Ruins C / (south-east).
+
+# where: Pip, after you read the records (quest 3: the keycard)
+@scene pip_q3
+Pip | HR has the keycard? In / Ice Cave D? Of course. / They love cold storage.
+Pip | Ice Cave D is far to the / north-west. Bring cocoa. / Bring a lot of cocoa.
+
+# where: Pip, the first time you have the Executive Keycard
+@scene pip_card
+Pip | The Executive Keycard! / You actually did it.
+Pip | The tower is north-east, / inside the fence. Swipe / the card at the gate.
+Pip | Gus says the boss up there / is a Vice President. VP / Frostbyte. Very cold.
+Pip | Take our last supplies. / Bring the warmth back.
+System | Got 3 Hot Cocoa and / 2 Reboot Kits!
+
+# where: Pip, after that (before the tower boss is beaten)
+@scene pip_tower
+Pip | Snowstorm Tower: north- / east, inside the fence. / Top floor. Good luck.
+
+# where: Pip, after VP Frostbyte is beaten
+@scene pip_after
+Pip | The sun! It's out! I had / forgotten its face.
+Pip | The Past, you say? Then / go. We'll keep the Hearth / burning for you.
+
+# where: Nell, the first time (in front of the middle house)
+@scene nell_hello
+Nell | Nell's Salvage. I sell what / Snowstorm threw away. Which / is everything.
+Nell | Gear on one side, snacks / and warm drinks on the / other. Gold only.
+@choice nell_main | What do you need? | Gear / Supplies / Leave
+@scene nell_bye
+Nell | Stay warm out there.
+
+# where: Brindle (old), before the Hearth is lit
+@scene brindle_cold
+Brindle | Brindle. I was the smith / of Town A, long ago. / My forge went cold.
+Brindle | No fire, no forge. Get the / Hearth going and I'll / make it worth your while.
+
+# where: Brindle, the first time after the Hearth is lit (a gift + a skill)
+@scene brindle_gift
+Brindle | Heat! My old forge sings / again. Here, I made this / while you were out.
+System | Got the Fleece Headband! / (Gamersnacks defense +3)
+Brindle | And an old smith's trick: / find the weak spot, then / hit it. Very hard.
+
+# where: Brindle, later
+@scene brindle_after
+Brindle | The forge is warm. My / hands are warm. Life is / almost good.
+@scene brindle_end
+Brindle | The sun on my old anvil. / I'll make you a statue. / A small one. Maybe.
+
+# where: Dot (a kid), one line for each part of the story
+@scene dot_0
+Dot | Grandpa Brindle says grass / was green. I think he / made that up.
+@scene dot_1
+Dot | The Hearth is on! I can / feel my nose again! It's / runny, but it's mine.
+@scene dot_2
+Dot | You're going to the tower? / Can you bring back some / sun? Just a little?
+@scene dot_3
+Dot | The snow is melting! There / is green under it! Grandpa / was RIGHT!
+
+# where: Gus (used to work for Snowstorm), boss tips per part of the story
+@scene gus_0
+Gus | I was a Snowstorm intern. / Unpaid. They paid me in / "exposure". To the cold.
+Gus | Tip: the drone boss scans / someone first, then fires / a laser at them. Guard!
+@scene gus_1
+Gus | The records? Guarded by a / Season Pass. It levels up / every turn. Hit it fast.
+Gus | It buys itself a Battle / Pass to heal. And when the / Finale comes, Guard!
+@scene gus_2
+Gus | HR loves reviews. Theirs / drain your energy. Keep / Fizzy Pops handy.
+@scene gus_3
+Gus | VP Frostbyte? Two phases. / First the suit, then the / big Q4 Mech.
+Gus | When the mech charges up, / Guard! Keep Reboot Kits / for friends who go down.
+@scene gus_4
+Gus | I quit! Officially! I left / my badge on the boardroom / table. It felt great.
+
+# where: the loudspeaker on a pole in town (the lines come from docs/text/snowstorm.txt, Picky)
+@scene speaker_off
+System | Bzzt... The speaker only / plays soft static now.
+
+# where: the Hearth (the big furnace by the road)
+@scene hearth_cold
+System | The Hearth: the town's big / furnace. It is cold. Its / Heat Coil is missing.
+@scene hearth_fix
+System | You fit the Heat Coil into / the Hearth. Click. Hum... / WHOOMPH!
+System | The Hearth roars to life. / Warm air fills the town. / Everyone cheers.
+System | Pip waves you over.
+@scene hearth_warm
+System | The Hearth glows. Toasty. / Someone has left socks on / it to dry.
+
+# where: doors in Frozen Town A
+@scene door_hq
+Sign | RESISTANCE HQ. / Knock twice. / (Pip is outside.)
+@scene door_nell
+Sign | Nell's Salvage. / Ask Nell, out front.
+@scene door_forge
+Sign | Brindle's Forge. / Brindle is out front.
+
+# where: Tilly, in the Warming Hut (top right house)
+@scene tilly_hello
+Tilly | Welcome to the Warming / Hut! My grandma ran a tea / house, long ago.
+Tilly | Rest here as long as you / like. It's free. We only / have warmth to give.
+@choice tilly_main | Rest a while? | Rest / Leave
+@scene tilly_rest
+System | The party warms up by the / stove. HP and EN are full. / Game saved.
+@scene tilly_bye
+Tilly | Stay toasty, heroes.

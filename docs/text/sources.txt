@@ -1,0 +1,63 @@
+AKHIR SCRIPTURE CHECK - 2026-11-19
+
+Box numbers refer to akhir.txt, counting physical lines from 1.
+Only the quoted phrase is scripture. Sources below establish the wording
+and reference; prose elsewhere is original fictional dialogue.
+Excerpts retain source spelling/case. Line breaks and quotation marks
+are display formatting. No words are silently modernized or combined.
+Terminal source punctuation outside an excerpt is omitted.
+
+11. Bible Old Testament; Proverbs 17:17, King James Version (KJV).
+https://www.biblegateway.com/passage/?search=Proverbs+17%3A17&version=KJV
+
+12. Bible Old Testament; Psalm 147:3, KJV.
+https://www.biblegateway.com/verse/en/Psalm147%3A3
+Verified KJV wording in the translation list, not a modern paraphrase.
+
+13. Bible New Testament; Matthew 5:9, KJV.
+https://www.biblegateway.com/passage/?search=Matthew+5%3A9&version=KJV
+
+14. Bible New Testament; John 13:34, KJV.
+https://www.biblegateway.com/passage/?search=John+13%3A34&version=KJV
+
+15. Tanakh; Leviticus 19:18, Jewish Publication Society 1917 English,
+as presented by Mechon Mamre. Keep the spelling neighbour.
+https://mechon-mamre.org/p/pt/pt0319.htm
+
+16. Tanakh; Psalms 34:15, JPS 1917 English via Mechon Mamre.
+https://www.mechon-mamre.org/p/pt/pt2634.htm
+Hebrew/Jewish verse numbering is 34:15; this is 34:14 in the KJV.
+Do not change the printed reference without changing the edition label.
+The Tanakh and Christian Old Testament overlap; these are distinct
+edition/reading selections, not a claim that their books are unrelated.
+
+17. Quran 94:5; Dr. Mustafa Khattab, The Clear Quran.
+https://quran.com/en/ash-sharh/5
+Full translated verse, six words.
+
+18. Quran 2:153; Dr. Mustafa Khattab, The Clear Quran.
+https://quran.com/en/al-baqarah/153
+Final sentence excerpt, nine words. Not Sahih International wording.
+
+19. Book of Mormon; Moroni 7:45, official Church English scripture text.
+https://www.churchofjesuschrist.org/study/scriptures/bofm/moro/7?lang=eng&id=p45#p45
+
+20. Book of Mormon; Mosiah 4:27, official Church English scripture text.
+https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/4?lang=eng&id=p27#p27
+
+21. Bhagavad Gita 6:5; Swami Mukundananda English translation.
+https://www.holy-bhagavad-gita.org/chapter/6/verse/5/
+Opening phrase excerpt, nine words; not the whole verse or commentary.
+
+22. Dhammapada 204; Acharya Buddharakkhita English translation,
+The Dhammapada: The Buddha's Path of Wisdom, via Access to Insight.
+https://www.accesstoinsight.org/tipitaka/kn/dhp/dhp.15.budd.html
+Five-word contiguous excerpt. Do not insert 'is' into this translation.
+Attribution: translated from the Pali by Acharya Buddharakkhita;
+Copyright 1985 Buddhist Publication Society. Short quotation, not a
+reproduction of the chapter. Retain this attribution with the text package.
+
+Checks: all twelve references checked against the linked texts/search
+extracts; all twelve excerpts fit in two display rows plus a reference.
+Only six words are used from Quran 94:5, nine from Quran 2:153, nine
+from the Gita translation, and five from the Dhammapada translation.

@@ -1,0 +1,97 @@
+# FUTURE ERA TEXT: Snowstorm Tower (4 floors), VP Frostbyte, the ending of the Future and the Past's sealed door.
+# Same format as docs/text/future-town.txt. Snowstorm Entertainment is a parody stand-in (never the real company).
+# VP Frostbyte and the Front Desk Bot are ORIGINAL placeholder villains [AUDREY DECIDES names and looks].
+
+# ---------------- 1F: the lobby
+# where: the Front Desk Bot behind the counter (before / after you swipe the keycard / after the boss)
+@scene deskbot_0
+Desk Bot | WELCOME TO SNOWSTORM / TOWER. DO YOU HAVE AN / APPOINTMENT?
+Desk Bot | NO? WONDERFUL. NOBODY / DOES. PLEASE WAIT. YOUR / WAIT TIME IS: FOREVER.
+@scene deskbot_1
+Desk Bot | YOUR BADGE SAYS / EXECUTIVE. WELCOME BACK, / VALUED LEADER.
+Desk Bot | THE BOARDROOM IS ON THE / TOP FLOOR. PLEASE ENJOY / THE STAIRS. ALL OF THEM.
+@scene deskbot_2
+Desk Bot | ERROR. NO EXECUTIVES / FOUND. I AM... FREE? / I WILL TAKE A NAP.
+# where: A on the security gate (no keycard / with the keycard)
+@scene tower_gate_locked
+System | A security gate. A sign: / EXECUTIVES ONLY. A card / slot blinks red.
+@scene tower_gate_swipe
+System | You swipe the Executive / Keycard. BEEP! The light / turns green.
+System | The security gate slides / open. Stairs lead up.
+
+# ---------------- 2F: the open office (two switches)
+# where: A on a laser barrier (2F)
+@scene look_laser
+System | A laser barrier. It hums. / A switch somewhere must / turn it off.
+# where: A on the switches
+@scene lever_a
+System | You pull the switch. / CLUNK! A laser barrier / to the east switches off.
+@scene lever_b
+System | You pull the switch. / CLUNK! The barrier by the / stairs switches off.
+@scene lever_done
+System | The switch is down. It / hums a little.
+# where: A on the sticky note on a desk
+@scene note_read
+Memo | REMINDER: the server room / password is SYNERGY. Do / NOT write it on a note.
+Memo | (Signed: Management)
+
+# ---------------- 3F: the server room (password)
+# where: A on the server room door before the password
+@scene look_server_door
+System | SERVER ROOM. A sign: / PASSWORD REQUIRED. Use the / terminal on the left.
+# where: A on the terminal
+@scene terminal_hello
+System | The terminal blinks: / ENTER PASSWORD.
+@choice terminal_pw | PASSWORD? | Snowflake / Synergy / Profit / Cancel
+@scene pw_ok
+System | ACCESS GRANTED. Have a / synergistic day.
+System | The server room door / slides open.
+@scene pw_wrong
+System | ACCESS DENIED. Please try / again. Or read a memo, / maybe.
+@scene pw_done
+System | The terminal says: HAVE / A SYNERGISTIC DAY.
+
+# ---------------- 4F: the boardroom, VP Frostbyte (2 phases)
+# where: walking up to VP Frostbyte at the end of the long table
+@scene exec_intro
+System | A long, cold boardroom. At / the end of the table sits / someone in a sharp suit.
+VP Frostbyte | Ah. The "heroes". You are / not on the agenda. I can / fix that.
+VP Frostbyte | Snowstorm owns this island: / its weather, its future... / and its past.
+VP Frostbyte | Let's circle back... to / your DEFEAT.
+# (the battle messages of the two phases are in src/main.c, enemyAct: "Cost Cutting", "Q4 PROJECTION" etc.)
+# where: right after VP Frostbyte (phase 2, the Q4 Mech) is beaten
+@scene exec_after
+System | The Q4 Mech sputters and / powers down. VP Frostbyte / crawls out, shivering.
+VP Frostbyte | You can't stop Snowstorm. / We were here before you. / We were here FIRST.
+VP Frostbyte | Read the charter. This / started long ago. In the / Past.
+System | He vanishes in a puff of / snow. A folder is left on / the table: CHARTER.
+Memo | SNOWSTORM CHARTER. SITE 0: / this island, in the PAST. / "Plant the first seed."
+System | Outside, the snow stops. / For the first time in / years, the sun comes out.
+@scene exec_after2
+System | The Time Crystal in your / pack hums. Far away, in / the Past, a door opens.
+System | You hurry back to Frozen / Town A. Everyone is out in / the sun!
+System | New goal: go to the Past. / Something waits in Deep / Hollow E (north-east).
+
+# ---------------- the Past: the sealed door in Deep Hollow E (the hook for the Past story)
+# where: A on the sealed stone door (before / after the tower boss)
+@scene look_seal
+System | A stone door, sealed tight. / A snowflake is carved on / it. It feels very cold.
+# where: A on the old carving behind the opened door
+@scene site0
+System | A small stone room. On the / wall, an old carving of a / snowflake, and words:
+Sign | SITE 0. / ACQUIRE IN 1000 YEARS.
+System | So this is where it / started... / (To be continued.)
+@scene site0_again
+Sign | SITE 0. / ACQUIRE IN 1000 YEARS.
+
+# ---------------- things you can look at (A in front of them)
+@scene look_desk
+System | An office desk. A frozen / little plant lives here. / It is doing its best.
+@scene look_server
+System | A humming server rack. / Blinking lights. It is the / warmest thing in here.
+@scene look_cabinet
+System | Frozen filing cabinets. / Drawer label: COMPLAINTS. / It is frozen shut.
+@scene look_table
+System | The boardroom table. It is / very long and very shiny. / You see your reflection.
+@scene look_towerwall
+System | A cold metal wall. A sign: / THANK YOU FOR NOT LEANING. / WALLS ARE ASSETS.

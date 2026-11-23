@@ -1,0 +1,80 @@
+# FUTURE ERA TEXT: the three quests (Frozen Forest B, Buried Ruins C, Ice Cave D), the coast and the shrine.
+# Same format as docs/text/future-town.txt (rows at most 28 characters, 3 rows per box, 6 boxes per scene).
+# Boss names in the boxes are placeholders [AUDREY DECIDES]. Skill names: Family Size, Mega Crunch (Gamersnacks),
+# Holy Flare, Spring Rain (Waterys). The skill-learning boxes are System narration only.
+
+# ---------------- Quest 1: Frozen Forest B, the Frost Overseer (the Heat Coil)
+# where: walking up to the Overseer in the forest clearing
+@scene overseer_intro
+System | A big drone hovers over / a glowing coil. Its red / eye sweeps the snow.
+Frost Overseer | SCANNING... YOU ARE NOT / A PAYING CUSTOMER. / REMOVING YOU NOW.
+# where: right after the Overseer is beaten
+@scene overseer_after
+System | The Overseer spins, sparks / and drops into a snowbank. / The Heat Coil rolls free.
+System | Got the Heat Coil! It is / still warm. The Hearth in / Frozen Town A needs it.
+System | Swinging through all those / drones paid off.
+System | Gamersnacks learned / FAMILY SIZE! / (hits every foe)
+
+# ---------------- Quest 2: Buried Ruins C, the Season Golem (the records)
+# where: walking up to the paywall in the ruins
+@scene golem_intro
+System | A huge golem of gift cards / blocks a gate. A sign on / it says: PAYWALL.
+Season Golem | WELCOME TO SEASON ONE! / ACCESS TO HISTORY IS A / PREMIUM FEATURE.
+# where: right after the Season Golem is beaten
+@scene golem_after
+System | The golem crumbles into a / pile of expired coupons. / The paywall flickers off.
+# where: A on the record shelves inside the archive (first time)
+@scene records_read
+System | Old records, safe under / the ice. One folder says / TOWER.
+Memo | SNOWSTORM TOWER: the top / floor opens only with an / Executive Keycard.
+Memo | Keycards are kept by HR / in cold storage: Ice Cave / D. DO NOT THAW.
+System | Under the folders, a stone / carving. The island, long / ago... and a snowflake.
+System | The same snowflake as the / Snowstorm logo. Someone was / here before. LONG before.
+System | A warm light glows from / the old stone.
+@scene records_learn
+System | Waterys learned / HOLY FLARE! / (holy light on every foe)
+System | New goal: get the keycard / from HR in Ice Cave D / (north-west).
+# where: A on the record shelves again
+@scene records_again
+System | The records. The carving / of the old island still / glows a little.
+# where: A on the paywall before the golem is beaten
+@scene look_paywall
+System | PAYWALL. A sign: "Unlock / History for 9,999 gold!" / A golem guards it.
+
+# ---------------- Quest 3: Ice Cave D, the HR Shade (the Executive Keycard)
+# where: walking up to the HR Shade in the cold storage room
+@scene hrshade_intro
+System | Frozen filing cabinets. A / cold shadow in a tie rises / from the paperwork.
+HR Shade | HELLO. THIS IS YOUR / PERFORMANCE REVIEW. IT / WILL NOT GO WELL.
+# where: right after the HR Shade is beaten
+@scene hrshade_after
+System | The HR Shade fades with a / sigh: "Per my last email." / It drops a shiny card.
+System | Got the EXECUTIVE KEYCARD! / It is very shiny and very / cold.
+System | Melting ice drips all / around, like rain.
+System | Waterys learned / SPRING RAIN! / (heals and wakes everyone)
+
+# ---------------- Frozen Coast G (optional): Wade the fisher
+# where: Wade, the first time (a gift)
+@scene wade_gift
+Wade | I've been fishing on this / ice for twenty years. / Nothing bites. Ever.
+Wade | You look cold. Take my / soup. I have lots. No fish / to go with it, though.
+System | Got a Thermos Soup!
+@scene wade_0
+Wade | The sea is "on hold", they / say. I've been on hold / for twenty years.
+@scene wade_1
+Wade | I heard the Hearth is lit / in town! Maybe I'll visit. / After one more cast.
+@scene wade_2
+Wade | Snowstorm Tower? Its lights / scare the fish. If there / were any fish.
+@scene wade_3
+Wade | The ice is cracking! I / think... I think something / just bit!
+
+# ---------------- Locked Shrine F (optional)
+# where: A on the altar in the Future shrine
+@scene altar_future
+System | A frozen altar. A Snowstorm / sticker on it says: PRAYER / IS A PREMIUM FEATURE.
+@scene altar_future_warm
+System | The ice on the altar is / thawing. It feels peaceful / again.
+
+# ---------------- skill learned (when Gamersnacks / Waterys is not in the party yet)
+@scene learn_later
+System | (They will know it as soon / as they join the party.)

@@ -1,0 +1,90 @@
+# PAST ERA TEXT: the three Pact Shard quests (Old Forest B, Cove G, Temple C) and the new Shrine F.
+# Same format as docs/text/past-village.txt. A FIRST DRAFT [AUDREY DECIDES].
+# Real friends get no spoken lines: when Waterys or Gamersnacks learn a skill, only "System" says so.
+
+# ---------------- Old Forest B: Thornhorn
+# where: A on the pawprints in the south lane of Old Forest B
+@scene paws
+System | Pawprints in the mud. They / look a lot like / Coldmountain's...
+System | That can't be. Can it?
+# where: A on the forest spring: frozen (before Thornhorn) / flowing (after)
+@scene spring_frozen
+System | A spring, frozen solid. / Thorns of ice grow all / around it.
+@scene spring_flow
+System | The spring bubbles again. / The water is sweet and warm.
+# where: walking up to Thornhorn in the clearing (then the fight)
+@scene thornhorn_intro
+System | A huge boar paws the / ground. Its back is covered / in ICE THORNS.
+System | Its eyes glow cold blue. It / does not want to be friends.
+# where: after beating Thornhorn (then a box shows how many shards you have)
+@scene thornhorn_after
+System | The ice thorns crack and / fall off. The boar shakes, / snorts... and trots away.
+System | Something was stuck in its / thorns: a PACT SHARD!
+System | Gamersnacks copies the / boar's big headbutt. He / learned BOULDER BASH!
+
+# ---------------- Cove G: First Mate Grudge, the white ship
+# where: walking up to First Mate Grudge on the white ship (then the fight)
+@scene grudge_intro
+First Mate Grudge | HALT! This beach is company / property. Visitors pay a / fee. Per step.
+First Mate Grudge | You owe... let me count... / EVERYTHING. Plus tax. Pay / up, or get AUDITED!
+# where: after beating First Mate Grudge
+@scene grudge_after
+System | Grudge drops his ledger. A / PACT SHARD falls out of / its cover!
+First Mate Grudge | My numbers! Mister Frost / will take my tusks for / this! (He runs off.)
+# where: A on the ship's log: before Grudge is beaten / the first time after / again
+@scene shiplog_locked
+System | A big logbook, chained to / the deck. A grumpy walrus / is sitting next to it.
+@scene shiplog
+System | The ship's log. On the first / page: a snowflake. SNOWSTORM / ENTERTAINMENT.
+System | DAY 1: Founded the company. / First asset: one island. / First deal: signed.
+System | DAY 2: The time door works. / The Founder says: plant the / seed in the PAST.
+System | In 1000 years the seed owns / the weather, the land, and / everyone's future.
+System | At the bottom, a note: / "Mister Frost = our Founder. / Keep it a secret."
+@scene shiplog_again
+System | DAY 1: Founded the company. / (Snowstorm began right / here, in the Past.)
+
+# ---------------- Temple C: Keeper Ysolde, the Frost Wraith, the stance carving
+# where: Keeper Ysolde the first time
+@scene ysolde_hello
+Keeper Ysolde | Welcome to the Sun Temple. / I am Ysolde, keeper of the / flame.
+Keeper Ysolde | We are the first priestesses / of this island. We keep the / sun flame and the old songs.
+Keeper Ysolde | But a cold shadow sits on / our altar and drinks the / flame. We can't get near it.
+Keeper Ysolde | It wears a Pact Shard like a / crown. If the flame goes / out, winter wins forever.
+# where: Keeper Ysolde before / after the Frost Wraith
+@scene ysolde_wait
+Keeper Ysolde | The altar is through the / big doors, to the north. / Mind the cold.
+@scene ysolde_after
+Keeper Ysolde | The flame burns again! I / have a feeling our order / will last a long, long time.
+# where: walking up to the Frost Wraith at the altar (then the fight)
+@scene wraith_intro
+System | Over the altar floats a cold / shadow with a crown of / icicles. The flame shrinks.
+Frost Wraith | ...warm... give me your / warm... the Founder / promised me ALL of it...
+# where: after beating the Frost Wraith
+@scene wraith_after
+System | The wraith melts into mist. / The sun flame jumps up, / bright and gold!
+System | Its crown of icicles falls / to the floor: a PACT SHARD!
+System | Waterys reads the old prayer / carved on the altar. She / learned SANCTUARY!
+# where: A on the altar: before / after the Frost Wraith
+@scene altar_dim
+System | The altar's flame is tiny / and blue. Something cold is / drinking it.
+@scene altar_lit
+System | The sun flame burns on the / altar. It is warm, and it / sings, very softly.
+# where: A on the stance carving in the temple court (teaches Dawn Strike if you know Sunder)
+@scene stance
+System | An old carving: a fighter / in a wide, low stance, the / sword held high.
+System | It's the stance Deified / taught you for Sunder... / with a sunrise behind it.
+System | You copy the stance and / swing at the light. You / learned DAWN STRIKE!
+@scene stance_no
+System | An old carving of a fighting / stance. You can't quite / get it. Not yet.
+@scene stance_again
+System | The old stance. Feet wide, / sword high, like a sunrise.
+
+# ---------------- Shrine F (the Past): brand new
+# where: A on the shrine's corner stone
+@scene shrine_stone
+System | A brand-new shrine, still / being built. Fresh stone, / fresh paint.
+System | In your own time, this is / where Akhir heals and / teaches. It's so new here!
+
+# ---------------- skills learned before a friend joins
+@scene past_learn_later
+System | (Once your friend joins the / party, they will know it / too.)

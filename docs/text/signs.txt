@@ -1,0 +1,24 @@
+Village A|Soup is shared here. Bring a|bowl. Or borrow one.
+Forest B|Let saplings finish growing|before you climb them.
+Temple C|Wipe your boots. The floor|is proud of itself.
+Cave D|Mind your head. The ceiling|will not do it for you.
+Hollow E|Echoes are free. Please take|only your own.
+Shrine F|Leave a kind thought beside|the candles.
+Cove G|The tide has no timetable.|We have asked politely.
+Time Gate H|Return borrowed centuries in|good condition.
+Town A|Welcome home. Even if you|have only just arrived.
+Forest B|Vines ahead. Bring patience|and your special talent.
+Ruins C|Old stones. New footprints.|Please watch your step.
+Cave D|Bring a torch. Confidence|alone is not luminous.
+Mine E|No whistling at the bats.|They will take requests.
+Shrine F|Rest your feet. The journey|can spare a minute.
+Coast G|Picnic spot. Guard your|chips from ambitious gulls.
+Time Portal Hub|Past / Present / Future.|Check your pockets.
+Frozen Town A|Snow removal was removed|from the budget.
+Frozen Forest B|Trees may grow again after|management approval.
+Buried Ruins C|History is closed. Enjoy the|approved summary.
+Ice Cave D|Slippery floors: a feature.|Complaints slide downhill.
+Snowstorm Tower|Visitors welcome. Departures|subject to review.
+Locked Shrine F|Quiet hours: forever.|Candles pending approval.
+Frozen Coast G|The beach is open. The ocean|has been placed on hold.
+Time Gate H|Unauthorized hope detected.|Please remain hopeful.

@@ -1,0 +1,22 @@
+Come, sit a moment. There is|room here for you.
+Let me heal the whole party.|No coins. No debt. Just|rest.
+Everyone is fully healed.|Take the road at your pace.
+What would help today?|Heal the party|Learn healing / Hear wisdom
+Learn healing|Mend / Kind Light|Back
+Mend restores HP to one|ally. Start with a steady|breath.
+Kind Light heals the party.|A little care can reach far.
+This lesson is for Waterys|or a Priest. Bring either to|me.
+You know this lesson|already. Practice it with|kindness.
+Many traditions offer words|of care. Here are a few.
+"A friend loveth at all|times"|(Proverbs 17:17)
+"He healeth the broken in|heart"|(Psalm 147:3)
+"Blessed are the|peacemakers"|(Matthew 5:9)
+"love one another"|(John 13:34)
+"thou shalt love thy|neighbour as thyself"|(Leviticus 19:18)
+"seek peace, and pursue it."|(Psalms 34:15)
+"So, surely with hardship|comes ease."|(Quran 94:5)
+"Allah is truly with those|who are patient."|(Quran 2:153)
+"charity suffereth long, and|is kind"|(Moroni 7:45)
+"all these things are done|in wisdom and order"|(Mosiah 4:27)
+"Elevate yourself through|the power of your mind"|(Bhagavad Gita 6:5)
+"contentment the greatest|wealth"|(Dhammapada 204)
