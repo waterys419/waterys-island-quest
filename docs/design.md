@@ -132,3 +132,6 @@ PVSnesLib 4.7.0, Mode 1, LoROM, 256 KB, 2 KB SRAM, no coprocessor. Same tile/OAM
   now in ROM (it used to be copied to RAM: ~17 KB of RAM freed).
 - **Music**: "Old Island" (D dorian: the Past overworld and Village A) and "Roots of Winter" (F# minor: Deep Hollow E,
   B2, B3; order HOLLOW_BOSS = the Founder fight, HOLLOW_WIN = its fanfare). Past mini-bosses use the boss theme.
+
+## Music direction (Audrey, Nov 23 2026)
+Boss and big-moment themes should feel like E.S. Posthumus (epic cinematic: choir-like pads, big taiko-style drums, driving strings, a brooding build into a huge hit). Use that as a STYLE reference only: write original melodies, never copy or imitate a specific track. Good fits: the boss themes (Drill Foreman, VP Frostbyte, the Deep Hollow boss), the time-portal reveal, and the finale.
